@@ -839,6 +839,36 @@ select option{background:var(--surface);}
         </div>
         <button class="btn ghost" style="margin-top:10px;" onclick="backToSearch()">← Voltar</button>
       </div>
+
+      <!-- Painel de cadastro inline -->
+      <div id="modal-inline-register" style="display:none;">
+        <div class="inline-register">
+          <div class="inline-register-title">Cadastrar Novo Alimento</div>
+          <button class="inline-scan-btn" onclick="openScannerFromModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/>
+              <line x1="7" y1="12" x2="17" y2="12"/>
+            </svg>
+            Escanear código de barras
+          </button>
+          <div class="input-group" style="margin-bottom:8px;">
+            <label>Nome do alimento</label>
+            <input id="modal-reg-name" type="text" placeholder="Ex: Whey Protein XYZ">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:0;">
+            <div class="input-group"><label>Porção (g ou ml)</label><input id="modal-reg-portion" type="number" placeholder="100"></div>
+            <div class="input-group"><label>Calorias (kcal)</label><input id="modal-reg-kcal" type="number" placeholder="0"></div>
+            <div class="input-group"><label>Proteína (g)</label><input id="modal-reg-prot" type="number" placeholder="0"></div>
+            <div class="input-group"><label>Carboidrato (g)</label><input id="modal-reg-carb" type="number" placeholder="0"></div>
+            <div class="input-group"><label>Gordura (g)</label><input id="modal-reg-fat" type="number" placeholder="0"></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <button class="btn primary" style="flex:2;" onclick="saveAndAddInline()">Salvar e Adicionar</button>
+            <button class="btn ghost" style="flex:1;" onclick="closeInlineRegister()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>
