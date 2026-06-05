@@ -247,7 +247,10 @@ select option{background:var(--surface);}
 .qty-row{display:flex;align-items:center;gap:10px;margin-top:14px;}
 .qty-row input{flex:1;}
 .qty-row .btn{width:auto;padding:13px 20px;}
-.no-results{text-align:center;padding:24px;color:var(--gray);}
+.no-results{text-align:center;padding:18px 0 8px;color:var(--gray);}
+.inline-register{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:4px;animation:fadeIn .2s ease;}
+.inline-register-title{font-family:var(--font-head);font-size:1rem;letter-spacing:.5px;margin-bottom:12px;color:var(--lgray);}
+.inline-scan-btn{background:rgba(79,195,247,.1);border:1px solid var(--accent2);color:var(--accent);border-radius:8px;padding:10px;font-family:var(--font-head);font-size:.85rem;letter-spacing:.5px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;}
 
 .manual-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
 
@@ -1396,6 +1399,62 @@ const LOCAL_FOODS = [
   {id:'l448',name:'Sanduíche de frango grelhado',portion:180,unit:'g',kcal:358,prot:28,carb:38,fat:10,cat:'carnes'},
   {id:'l449',name:'Frango assado (rotisserie)',portion:150,unit:'g',kcal:298,prot:34,carb:0,fat:18,cat:'carnes'},
   {id:'l450',name:'Calabresa acebolada',portion:100,unit:'g',kcal:298,prot:12,carb:5,fat:26,cat:'carnes'},
+  // == OVOS — itens básicos faltando ==
+  {id:'l451',name:'Ovo frito',portion:55,unit:'g',kcal:109,prot:6.5,carb:0.4,fat:9,cat:'carnes'},
+  {id:'l452',name:'Ovo frito com manteiga',portion:55,unit:'g',kcal:122,prot:6.5,carb:0.4,fat:10.5,cat:'carnes'},
+  {id:'l453',name:'Ovo pochê',portion:55,unit:'g',kcal:72,prot:6.3,carb:0.4,fat:5,cat:'carnes'},
+  {id:'l454',name:'Ovo cozido mole',portion:55,unit:'g',kcal:77,prot:6.3,carb:0.6,fat:5.3,cat:'carnes'},
+  {id:'l455',name:'Ovo mexido com leite',portion:80,unit:'g',kcal:128,prot:8.5,carb:1.2,fat:9.5,cat:'carnes'},
+  {id:'l456',name:'Ovos mexidos (2 ovos)',portion:100,unit:'g',kcal:185,prot:12,carb:1,fat:14,cat:'carnes'},
+  {id:'l457',name:'Omelete de queijo',portion:120,unit:'g',kcal:225,prot:15,carb:1.5,fat:18,cat:'carnes'},
+  {id:'l458',name:'Omelete de presunto e queijo',portion:130,unit:'g',kcal:248,prot:18,carb:1.5,fat:19,cat:'carnes'},
+  // == CARNES BÁSICAS DO DIA A DIA ==
+  {id:'l459',name:'Frango cozido desfiado simples',portion:100,unit:'g',kcal:155,prot:29,carb:0,fat:3.5,cat:'carnes'},
+  {id:'l460',name:'Carne bovina cozida',portion:100,unit:'g',kcal:218,prot:27,carb:0,fat:11,cat:'carnes'},
+  {id:'l461',name:'Carne bovina frita',portion:100,unit:'g',kcal:245,prot:25,carb:0,fat:15,cat:'carnes'},
+  {id:'l462',name:'Frango frito simples',portion:100,unit:'g',kcal:238,prot:22,carb:2,fat:15,cat:'carnes'},
+  {id:'l463',name:'Bife grelhado (contrafilé)',portion:120,unit:'g',kcal:290,prot:30,carb:0,fat:18,cat:'carnes'},
+  {id:'l464',name:'Bife acebolado',portion:130,unit:'g',kcal:295,prot:28,carb:4,fat:18,cat:'carnes'},
+  {id:'l465',name:'Frango assado simples',portion:100,unit:'g',kcal:192,prot:26,carb:0,fat:9.5,cat:'carnes'},
+  {id:'l466',name:'Asa de frango grelhada',portion:80,unit:'g',kcal:178,prot:18,carb:0,fat:11,cat:'carnes'},
+  {id:'l467',name:'Peixe assado simples',portion:100,unit:'g',kcal:138,prot:24,carb:0,fat:4.5,cat:'carnes'},
+  {id:'l468',name:'Peixe frito simples',portion:100,unit:'g',kcal:198,prot:21,carb:4,fat:11,cat:'carnes'},
+  {id:'l469',name:'Carne moída ao molho',portion:150,unit:'g',kcal:295,prot:22,carb:6,fat:20,cat:'carnes'},
+  {id:'l470',name:'Frango com legumes refogado',portion:200,unit:'g',kcal:278,prot:28,carb:12,fat:12,cat:'carnes'},
+  // == REFEIÇÕES COMPLETAS DO DIA A DIA ==
+  {id:'l471',name:'Prato básico (arroz feijão frango)',portion:350,unit:'g',kcal:468,prot:36,carb:55,fat:11,cat:'carnes'},
+  {id:'l472',name:'Prato básico (arroz feijão carne)',portion:350,unit:'g',kcal:510,prot:32,carb:55,fat:16,cat:'carnes'},
+  {id:'l473',name:'Arroz branco (3 colheres)',portion:120,unit:'g',kcal:154,prot:3,carb:34,fat:0.2,cat:'graos'},
+  {id:'l474',name:'Feijão caldo (concha)',portion:80,unit:'g',kcal:61,prot:3.6,carb:11,fat:0.4,cat:'graos'},
+  {id:'l475',name:'Macarrao alho e oleo',portion:200,unit:'g',kcal:358,prot:9,carb:52,fat:13,cat:'graos'},
+  {id:'l476',name:'Macarrao com molho branco',portion:200,unit:'g',kcal:368,prot:10,carb:48,fat:15,cat:'graos'},
+  {id:'l477',name:'Batata frita caseira',portion:100,unit:'g',kcal:312,prot:3.5,carb:38,fat:17,cat:'graos'},
+  {id:'l478',name:'Pure de batata simples',portion:150,unit:'g',kcal:185,prot:3.5,carb:30,fat:6,cat:'graos'},
+  {id:'l479',name:'Mandioca frita',portion:100,unit:'g',kcal:225,prot:1,carb:34,fat:10,cat:'graos'},
+  {id:'l480',name:'Salada de tomate e cebola',portion:100,unit:'g',kcal:32,prot:1,carb:7,fat:0.2,cat:'vegetais'},
+  // == CAFÉ DA MANHÃ BÁSICO ==
+  {id:'l481',name:'Pao francês com manteiga',portion:60,unit:'g',kcal:196,prot:4,carb:27,fat:8,cat:'graos'},
+  {id:'l482',name:'Pao com ovo frito',portion:100,unit:'g',kcal:256,prot:10,carb:27,fat:12,cat:'carnes'},
+  {id:'l483',name:'Pao com queijo e ovo',portion:110,unit:'g',kcal:295,prot:14,carb:27,fat:15,cat:'carnes'},
+  {id:'l484',name:'Leite com café (média)',portion:150,unit:'ml',kcal:82,prot:4,carb:6,fat:3,cat:'laticinios'},
+  {id:'l485',name:'Café preto com açúcar',portion:150,unit:'ml',kcal:24,prot:0.1,carb:6,fat:0,cat:'graos'},
+  {id:'l486',name:'Cuscuz com manteiga',portion:120,unit:'g',kcal:198,prot:4,carb:34,fat:6,cat:'graos'},
+  {id:'l487',name:'Tapioca simples (só goma)',portion:50,unit:'g',kcal:163,prot:0.1,carb:40,fat:0,cat:'graos'},
+  {id:'l488',name:'Tapioca com manteiga',portion:60,unit:'g',kcal:210,prot:0.2,carb:41,fat:6,cat:'graos'},
+  {id:'l489',name:'Mingau de fubá',portion:200,unit:'ml',kcal:148,prot:3,carb:30,fat:2,cat:'graos'},
+  {id:'l490',name:'Iogurte natural (copo)',portion:200,unit:'g',kcal:122,prot:7,carb:9,fat:4.5,cat:'laticinios'},
+  // == LANCHES COMUNS ==
+  {id:'l491',name:'Sanduíche natural de frango',portion:150,unit:'g',kcal:268,prot:18,carb:28,fat:9,cat:'carnes'},
+  {id:'l492',name:'Sanduíche de atum',portion:130,unit:'g',kcal:248,prot:16,carb:26,fat:9,cat:'carnes'},
+  {id:'l493',name:'Sanduíche de queijo quente',portion:100,unit:'g',kcal:278,prot:11,carb:28,fat:14,cat:'graos'},
+  {id:'l494',name:'Misto quente',portion:110,unit:'g',kcal:298,prot:13,carb:28,fat:15,cat:'carnes'},
+  {id:'l495',name:'Banana com aveia',portion:130,unit:'g',kcal:158,prot:3.5,carb:36,fat:1.5,cat:'frutas'},
+  {id:'l496',name:'Fruta picada (mix)',portion:150,unit:'g',kcal:78,prot:1,carb:20,fat:0.3,cat:'frutas'},
+  // == MOLHOS E TEMPEROS BÁSICOS ==
+  {id:'l497',name:'Azeite (fio sobre salada)',portion:5,unit:'ml',kcal:44,prot:0,carb:0,fat:5,cat:'oleaginosas'},
+  {id:'l498',name:'Manteiga (ponta de faca)',portion:5,unit:'g',kcal:36,prot:0,carb:0,fat:4,cat:'laticinios'},
+  {id:'l499',name:'Requeijão (1 colher)',portion:15,unit:'g',kcal:31,prot:1.2,carb:0.5,fat:2.7,cat:'laticinios'},
+  {id:'l500',name:'Geleia (1 colher)',portion:15,unit:'g',kcal:40,prot:0.1,carb:10,fat:0,cat:'frutas'},
 ];
 
 const MEALS = ['Café da Manhã','Lanche da Manhã','Almoço','Lanche da Tarde','Jantar','Ceia'];
@@ -1876,7 +1935,18 @@ function renderModalDefaults(){
   document.getElementById('modal-results').innerHTML='<div style="font-size:.73rem;color:var(--gray);margin-bottom:8px;">Sugestões</div>'+all.slice(0,10).map(foodCard).join('');
   scrollResultsTop();
 }
-function debounceModalSearch(v){ clearTimeout(modalSearchTimeout); modalSearchTimeout=setTimeout(()=>{ if(!v||v.length<2){renderModalDefaults();return;} const r=searchFoods(v); const res=r.length?r.map(foodCard).join(''):'<div class="no-results">Nenhum resultado.<br><small>Cadastre na aba Buscar.</small></div>'; document.getElementById('modal-results').innerHTML=res; scrollResultsTop(); },380); }
+function debounceModalSearch(v){ clearTimeout(modalSearchTimeout); modalSearchTimeout=setTimeout(()=>{ if(!v||v.length<2){renderModalDefaults();return;} const r=searchFoods(v); let res;
+      if(r.length){
+        res = r.map(foodCard).join('');
+      } else {
+        const q = v;
+        res = `<div class="no-results">Nenhum resultado para "<strong style="color:var(--lgray)">${q}</strong>"</div>
+               <button class="btn" style="margin-top:8px;background:rgba(79,195,247,.1);border:1px solid var(--accent2);color:var(--accent);" onclick="openInlineRegister('${q.replace(/'/g,'')}')">
+                 + Cadastrar "${q}"
+               </button>`;
+      }
+      document.getElementById('modal-results').innerHTML=res;
+      scrollResultsTop(); },380); }
 function normalize(s){
   if(!s) return '';
   return s.toLowerCase()
@@ -1946,11 +2016,85 @@ function updateConfirmMacros(){
 function backToSearch(){
   document.getElementById('modal-results').style.display='block';
   document.getElementById('qty-confirm').style.display='none';
+  document.getElementById('modal-inline-register').style.display='none';
   pendingFood=null;
-  // Remove keyboard-hidden so sheet resizes with keyboard again
   const sheet=document.querySelector('#modal-add .modal-sheet');
   if(sheet) sheet.classList.remove('keyboard-hidden');
   setTimeout(()=>document.getElementById('modal-search').focus(), 80);
+}
+
+function openInlineRegister(prefillName){
+  document.getElementById('modal-results').style.display='none';
+  document.getElementById('qty-confirm').style.display='none';
+  document.getElementById('modal-inline-register').style.display='block';
+  // Preenche o nome com o que foi buscado
+  if(prefillName){
+    document.getElementById('modal-reg-name').value = prefillName;
+  }
+  // Limpa campos anteriores
+  ['modal-reg-portion','modal-reg-kcal','modal-reg-prot','modal-reg-carb','modal-reg-fat'].forEach(id=>{
+    document.getElementById(id).value='';
+  });
+  scrollResultsTop();
+  setTimeout(()=>{
+    const inp = document.getElementById('modal-reg-name');
+    // Posiciona cursor no final do nome pré-preenchido
+    inp.focus();
+    inp.setSelectionRange(inp.value.length, inp.value.length);
+  }, 150);
+}
+
+function closeInlineRegister(){
+  document.getElementById('modal-inline-register').style.display='none';
+  document.getElementById('modal-results').style.display='block';
+  const sheet=document.querySelector('#modal-add .modal-sheet');
+  if(sheet) sheet.classList.remove('keyboard-hidden');
+  setTimeout(()=>document.getElementById('modal-search').focus(), 80);
+}
+
+function openScannerFromModal(){
+  // Fecha o modal de adição temporariamente, abre scanner
+  // Quando scanner retornar, preenche os campos inline e reabre modal
+  pendingScannerTarget = 'modal';
+  closeInlineRegister();
+  document.getElementById('modal-add').classList.remove('open');
+  openScanner();
+}
+
+function saveAndAddInline(){
+  const name    = document.getElementById('modal-reg-name').value.trim();
+  const portion = parseFloat(document.getElementById('modal-reg-portion').value) || 100;
+  const kcal    = parseFloat(document.getElementById('modal-reg-kcal').value)    || 0;
+  const prot    = parseFloat(document.getElementById('modal-reg-prot').value)    || 0;
+  const carb    = document.getElementById('modal-reg-carb').value;
+  const carbVal = parseFloat(carb) || 0;
+  const fat     = parseFloat(document.getElementById('modal-reg-fat').value)     || 0;
+
+  if(!name){ showToast('Informe o nome do alimento'); return; }
+
+  // Salva no banco local
+  const newFood = {
+    id:'c_'+Date.now(), name, portion, unit:'g',
+    kcal, prot, carb:carbVal, fat, cat:'graos'
+  };
+  const customs = getCustomFoods();
+  customs.push(newFood);
+  saveCustomFoods(customs);
+
+  // Seleciona direto para adicionar à refeição
+  pendingFood = newFood;
+  document.getElementById('modal-inline-register').style.display='none';
+  document.getElementById('modal-results').style.display='none';
+  document.getElementById('qty-confirm').style.display='block';
+  document.getElementById('confirm-name').textContent = newFood.name;
+  document.getElementById('confirm-base').textContent = 'Porção: '+newFood.portion+'g';
+  document.getElementById('qty-input').value = newFood.portion;
+  document.getElementById('qty-label').textContent = 'Quantidade (g)';
+  const sheet=document.querySelector('#modal-add .modal-sheet');
+  if(sheet){ sheet.style.maxHeight=''; sheet.classList.add('keyboard-hidden'); }
+  updateConfirmMacros();
+  showToast('Alimento salvo!');
+  scrollResultsTop();
 }
 function confirmAddFood(){
   if(!pendingFood||!pendingMeal) return;
@@ -2535,16 +2679,30 @@ function parseOpenFoodFacts(p, barcode){
   };
 }
 
+let pendingScannerTarget = 'page'; // 'page' ou 'modal'
+
 function fillCustomForm(product){
+  if(pendingScannerTarget === 'modal'){
+    // Preencher formulário inline no modal
+    document.getElementById('modal-add').classList.add('open');
+    openInlineRegister('');
+    document.getElementById('modal-reg-name').value    = product.name;
+    document.getElementById('modal-reg-portion').value = product.portion;
+    document.getElementById('modal-reg-kcal').value    = product.kcal;
+    document.getElementById('modal-reg-prot').value    = product.prot;
+    document.getElementById('modal-reg-carb').value    = product.carb;
+    document.getElementById('modal-reg-fat').value     = product.fat;
+    pendingScannerTarget = 'page';
+    return;
+  }
+  // Preencher formulário na aba Buscar
   document.getElementById('custom-name').value    = product.name;
   document.getElementById('custom-portion').value = product.portion;
   document.getElementById('custom-kcal').value    = product.kcal;
   document.getElementById('custom-prot').value    = product.prot;
   document.getElementById('custom-carb').value    = product.carb;
   document.getElementById('custom-fat').value     = product.fat;
-  // Scroll até o formulário
   document.getElementById('custom-name').scrollIntoView({behavior:'smooth', block:'center'});
-  // Navegar para aba buscar se não estiver lá
   if(!document.getElementById('page-buscar').classList.contains('active')){
     showPage('buscar', document.querySelectorAll('.nav-btn')[1]);
     document.querySelectorAll('.nav-btn')[1].classList.add('active');
