@@ -2526,6 +2526,8 @@ function openScanner(){
   const modal = document.getElementById('scanner-modal');
   modal.classList.add('open');
   lastScannedCode = null;
+  // Se não foi chamado via modal, garante target correto
+  if(pendingScannerTarget === undefined) pendingScannerTarget = 'page';
   startCamera();
 }
 
@@ -2646,17 +2648,35 @@ async function onBarcodeDetected(barcode){
       fillCustomForm(product);
       showToast('Produto encontrado! Verifique os dados.');
     } else {
-      loadingText.textContent = 'Produto não encontrado.\nDigite os dados manualmente.';
+      loadingText.textContent = 'Produto não encontrado.\nVocê pode cadastrá-lo manualmente.';
       setTimeout(()=>{
         loading.style.display = 'none';
         closeScanner();
-        showToast('Produto não encontrado. Cadastre manualmente.');
-      }, 2200);
+        showToast('Produto não encontrado.');
+        // Se veio do modal, abre formulário inline direto
+        if(pendingScannerTarget === 'modal'){
+          pendingScannerTarget = 'page';
+          document.getElementById('modal-add').classList.add('open');
+          openInlineRegister('');
+        } else {
+          // Se veio da aba Buscar, navega para lá
+          showPage('buscar', document.querySelectorAll('.nav-btn')[1]);
+          document.querySelectorAll('.nav-btn')[1].classList.add('active');
+        }
+      }, 1800);
     }
   } catch(err){
     loading.style.display = 'none';
     closeScanner();
-    showToast('Erro ao buscar. Tente novamente ou cadastre manualmente.');
+    showToast('Produto não encontrado. Cadastre manualmente.');
+    if(pendingScannerTarget === 'modal'){
+      pendingScannerTarget = 'page';
+      document.getElementById('modal-add').classList.add('open');
+      openInlineRegister('');
+    } else {
+      showPage('buscar', document.querySelectorAll('.nav-btn')[1]);
+      document.querySelectorAll('.nav-btn')[1].classList.add('active');
+    }
   }
 }
 
